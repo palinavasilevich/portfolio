@@ -66,7 +66,7 @@ export function ContactInfo() {
       <div className="flex flex-col items-start gap-4 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700 ">
         <div className="flex items-center gap-2">
           <MapPin />
-          <span>Based in Bochum, Germany</span>
+          <span>Based in Bremen, Germany</span>
         </div>
 
         {/* <div className="flex items-center gap-2">
