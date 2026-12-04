@@ -4,6 +4,7 @@ import { Project } from "@/data/projects";
 import Image from "next/image";
 
 import { FaExternalLinkAlt, FaGithub, FaGlobe } from "react-icons/fa";
+import { RiOpenaiFill } from "react-icons/ri";
 
 import {
   SiExpo,
@@ -20,7 +21,6 @@ import {
   SiVite,
   SiZod,
   SiReacthookform,
-  SiOpenai,
   SiPrisma,
   SiDocker,
   SiFastify,
@@ -49,7 +49,7 @@ const icons: Record<string, React.ElementType> = {
   SiMui,
   SiZod,
   SiReacthookform,
-  SiOpenai,
+  SiOpenai: RiOpenaiFill,
   SiPrisma,
   SiFastify,
   SiTypeorm,
@@ -73,11 +73,17 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     >
       <div className="relative overflow-hidden aspect-video">
         {deployLink ? (
-          <a href={deployLink} target="_blank" rel="noopener noreferrer">
+          <a
+            href={deployLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute inset-0 block"
+          >
             <Image
               src={imageUrl}
               alt={title}
               fill
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </a>
@@ -86,6 +92,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             src={imageUrl}
             alt={title}
             fill
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
